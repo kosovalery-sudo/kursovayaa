@@ -4,99 +4,348 @@
     <!-- Устанавливаем кодировку страницы -->
     <meta charset="UTF-8">
 
-    <!-- Заголовок страницы -->
-    <title>Гистограмма количества экспонатов по дате поставки</title>
+    <!-- Адаптивность -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Подключаем стили Bootstrap для оформления страницы -->
+    <!-- Заголовок страницы -->
+    <title>Гистограмма количества экспонатов</title>
+
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
 
-    <!-- Подключаем библиотеку для построения графиков (Chart.js) -->
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
-        #productChart {
-            max-width: 1000px;
-            height: 500px;
+        /* Фиолетовая палитра музея ИСС */
+        :root {
+            --primary-bg: #2c1810;
+            --secondary-bg: #3a1f2e;
+            --accent-purple: #6a1b9a;
+            --accent-light: #ab47bc;
+            --chart-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #2d1b69;
+            --text-light: #e1bee7;
+            --shadow-purple: rgba(106, 27, 154, 0.4);
+            --gradient-purple: linear-gradient(135deg, #6a1b9a, #ab47bc);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        .main-container {
+            max-width: 1200px;
             margin: 0 auto;
         }
 
-        .center-btn {
+        /* Кнопка "На главную" */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-purple);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px var(--shadow-purple);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px var(--shadow-purple);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-back:hover::before {
+            left: 100%;
+        }
+
+        /* Заголовок */
+        .chart-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            color: var(--accent-light);
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px var(--shadow-purple);
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 5px;
+            background: var(--gradient-purple);
+            margin: 20px auto;
+            border-radius: 3px;
+            box-shadow: 0 2px 10px var(--shadow-purple);
+        }
+
+        .chart-subtitle {
+            color: var(--text-light);
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        /* Контейнер графика */
+        .chart-container {
+            background: var(--chart-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 30px 60px var(--shadow-purple);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-purple);
+        }
+
+        #productChart {
+            max-height: 500px;
+            width: 100%;
+        }
+
+        /* Статус загрузки */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
             display: flex;
+            align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
+            border-radius: 25px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .loading-overlay.show {
+            opacity: 1;
+        }
+
+        .spinner-border {
+            color: var(--accent-purple);
+            width: 3rem;
+            height: 3rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .chart-container {
+                padding: 30px 20px;
+                margin: 0 10px;
+            }
+
+            #productChart {
+                max-height: 350px;
+            }
+        }
+
+        /* Кастомные цвета для графика */
+        .chart-purple {
+            background: linear-gradient(45deg, rgba(106, 27, 154, 0.8), rgba(171, 71, 188, 0.8));
+        }
+
+        .chart-purple:hover {
+            background: linear-gradient(45deg, rgba(106, 27, 154, 1), rgba(171, 71, 188, 1));
         }
     </style>
 </head>
 <body>
-<div class="container mt-4">
-    <!-- Кнопка для возврата на главную страницу -->
-    <div class="center-btn">
-        <a th:href="@{/}" class="btn btn-primary">
-            <i class="fas fa-home"></i> На главную
-        </a>
+<div class="main-container">
+    <!-- Кнопка возврата -->
+    <a th:href="@{/}" class="btn-back">
+        <i class="fas fa-arrow-left"></i>
+        На главную
+    </a>
+
+    <!-- Заголовок -->
+    <div class="chart-header">
+        <h1>Гистограмма экспонатов</h1>
+        <p class="chart-subtitle">Количество по дате поставки</p>
     </div>
 
-    <!-- Заголовок для страницы с графиком -->
-    <blockquote class="blockquote text-center"><h1>Гистограмма количества экспонатов по дате поставки</h1></blockquote>
-
-    <!-- Холст для отображения гистограммы -->
-    <canvas id="productChart"></canvas>
-
-    <script>
-        // Асинхронная функция для получения данных и построения гистограммы
-        async function fetchProductCount() {
-            try {
-                // Получаем данные о количестве экспонатов за последние 14 дней через API
-                const response = await fetch('/api/exhibits/histogram'); // Путь к API для данных
-                const productCount = await response.json(); // Ответ от сервера (данные)
-
-                console.log(productCount); // Выводим полученные данные в консоль для проверки
-
-                const labels = []; // Массив для меток (дат)
-                const dataCount = []; // Массив для данных (количество экспонатов)
-
-                const today = new Date();
-                // Проходим по 14 дням (диапазон 14 дней)
-                for (let i = 13; i >= 0; i--) {
-                    const date = new Date(today);
-                    date.setDate(today.getDate() - i); // Отнимаем дни от текущей даты
-                    const dateString = date.toISOString().split('T')[0]; // Получаем строку даты в формате YYYY-MM-DD
-                    labels.push(dateString); // Добавляем дату в массив меток
-                    dataCount.push(productCount[dateString] || 0); // Добавляем количество экспонатов или 0, если нет экспонатов за эту дату
-                }
-
-                console.log("Labels:", labels); // Проверка меток
-                console.log("Data Count:", dataCount); // Проверка значений данных
-
-                // Создаем график с использованием Chart.js
-                const ctx = document.getElementById('productChart').getContext('2d');
-                new Chart(ctx, {
-                    type: 'bar', // Тип графика - столбчатая гистограмма
-                    data: {
-                        labels: labels, // Метки на оси X (даты)
-                        datasets: [{
-                            label: 'Количество экспонатов', // Подпись для данных
-                            data: dataCount, // Данные (количество экспонатов)
-                            backgroundColor: 'rgba(108,75,192,0.65)', // Цвет фона столбцов
-                            borderColor: 'rgba(118,75,192,0.84)', // Цвет границы столбцов
-                            borderWidth: 2 // Толщина границы
-                        }]
-                    },
-                    options: {
-                        scales: {
-                            y: {
-                                beginAtZero: true // Ось Y начинается с нуля
-                            }
-                        }
-                    }
-                });
-            } catch (error) {
-                console.error('Ошибка при получении данных:', error); // Обработка ошибок при запросе данных
-            }
-        }
-
-        fetchProductCount(); // Запускаем функцию для получения данных и построения графика
-    </script>
+    <!-- График -->
+    <div class="chart-container" id="chartWrapper">
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner-border spinner-border-sm" role="status">
+                <span class="visually-hidden">Загрузка...</span>
+            </div>
+        </div>
+        <canvas id="productChart"></canvas>
+    </div>
 </div>
+
+<script>
+    let chartInstance = null;
+
+    // Функция построения гистограммы
+    async function fetchProductCount() {
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const chartWrapper = document.getElementById('chartWrapper');
+
+        // Показываем загрузку
+        loadingOverlay.classList.add('show');
+
+        try {
+            const response = await fetch('/api/exhibits/histogram');
+            const productCount = await response.json();
+
+            const labels = [];
+            const dataCount = [];
+            const today = new Date();
+
+            // Генерируем 14 дней
+            for (let i = 13; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - i);
+                const dateString = date.toISOString().split('T')[0];
+                labels.push(dateString);
+                dataCount.push(productCount[dateString] || 0);
+            }
+
+            // Уничтожаем предыдущий график если есть
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            const ctx = document.getElementById('productChart').getContext('2d');
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Количество экспонатов',
+                        data: dataCount,
+                        backgroundColor: 'rgba(106, 27, 154, 0.75)',
+                        borderColor: 'rgba(171, 71, 188, 1)',
+                        borderWidth: 3,
+                        borderRadius: 8,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#2d1b69',
+                                font: { size: 16, weight: 'bold' }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(45, 27, 105, 0.95)',
+                            titleColor: 'white',
+                            bodyColor: 'white',
+                            borderColor: 'rgba(171, 71, 188, 1)',
+                            borderWidth: 2,
+                            cornerRadius: 12
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#2d1b69', maxRotation: 45 }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#2d1b69' }
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    }
+                }
+            });
+
+        } catch (error) {
+            console.error('Ошибка:', error);
+            // Показываем сообщение об ошибке
+            chartWrapper.innerHTML = `
+                <div class="text-center p-5">
+                    <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">Ошибка загрузки данных графика</h4>
+                    <p class="text-muted">Попробуйте обновить страницу</p>
+                </div>
+            `;
+        } finally {
+            // Скрываем загрузку
+            loadingOverlay.classList.remove('show');
+        }
+    }
+
+    // Запуск при загрузке
+    window.addEventListener('load', fetchProductCount);
+</script>
 </body>
 </html>

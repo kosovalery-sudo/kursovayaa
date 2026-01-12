@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="https://www.thymeleaf.org">
 <head>
     <!-- Устанавливаем кодировку страницы -->
     <meta charset="UTF-8">
@@ -10,75 +10,210 @@
     <!-- Заголовок страницы -->
     <title>Категории</title>
 
-    <!-- Подключаем стили Bootstrap для оформления страницы -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <!-- Подключаем стили Bootstrap 5 для современного дизайна -->
+    <link crossorigin="anonymous"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+          integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/style.css">
 
     <style>
-        /* Стили для страницы */
+        /* Единая фиолетовая палитра музея ИСС */
+        :root {
+            --primary-bg: #2c1810;
+            --secondary-bg: #3a1f2e;
+            --accent-purple: #6a1b9a;
+            --accent-light: #ab47bc;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #2d1b69;
+            --text-light: #e1bee7;
+            --table-header: rgba(106, 27, 154, 0.15);
+            --shadow-purple: rgba(106, 27, 154, 0.3);
+            --border-light: rgba(255, 255, 255, 0.2);
+        }
+
         body {
-            font-family: Arial, sans-serif; /* Шрифт страницы */
-            background-color: #f4f7fa; /* Цвет фона */
-            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+            color: var(--text-light);
         }
 
-        h1 {
-            text-align: center; /* Выравнивание заголовка по центру */
-            color: #333; /* Цвет текста */
-            margin-bottom: 30px; /* Отступ снизу */
-        }
-
-        /* Стили для таблицы */
-        table {
-            width: 100%; /* Ширина таблицы на всю страницу */
-            border-collapse: collapse; /* Убираем расстояние между ячейками */
-            margin-bottom: 30px; /* Отступ снизу */
-        }
-
-        /* Стили для границ таблицы и ячеек */
-        table, th, td {
-            border: 1px solid #ddd; /* Светлая граница для таблицы */
-        }
-
-        th, td {
-            padding: 12px; /* Отступы внутри ячеек */
-            text-align: left; /* Выравнивание текста в ячейках по левому краю */
-        }
-
-        th {
-            background-color: #f8f9fa; /* Цвет фона для заголовков таблицы */
-        }
-
-        td {
-            background-color: #fff; /* Цвет фона для данных в таблице */
-        }
-
-        /* Стили для кнопки на главную */
+        /* Кнопка "На главную" */
         .btn-back {
-            display: block; /* Блоковое отображение кнопки */
-            width: 200px; /* Ширина кнопки */
-            margin: 0 auto 30px;  /* Центрируем кнопку и отступ снизу */
-            padding: 10px 20px; /* Внутренние отступы кнопки */
-            background-color: #007bff; /* Цвет фона кнопки */
-            color: white; /* Цвет текста на кнопке */
-            text-align: center; /* Выравнивание текста по центру */
-            text-decoration: none; /* Убираем подчеркивание текста */
-            border-radius: 5px; /* Скругленные углы */
-            font-weight: bold; /* Жирный текст */
-            transition: background-color 0.3s ease, color 0.3s ease; /* Плавное изменение фона и текста */
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-light));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px var(--shadow-purple);
+            margin: 0 auto 40px;
+            position: relative;
+            overflow: hidden;
         }
 
         .btn-back:hover {
-            background-color: #0056b3; /* Цвет кнопки при наведении */
-            color: #fff;  /* Явно задаем белый цвет текста на hover */
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-purple);
+            background: linear-gradient(45deg, var(--accent-light), var(--accent-purple));
+            color: white;
         }
 
-        .btn-back:focus {
-            outline: none;  /* Убираем контур при фокусе на кнопке */
+        .btn-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-back:hover::before {
+            left: 100%;
+        }
+
+        h1 {
+            color: var(--accent-light);
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            text-shadow: 0 2px 10px var(--shadow-purple);
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-light));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* Контейнер таблицы */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Стильная таблица */
+        table {
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow-purple);
+            border: 1px solid var(--border-light);
+            margin-bottom: 30px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-light));
+        }
+
+        th {
+            color: white;
+            font-weight: 600;
+            padding: 18px 20px;
+            text-align: left;
+            font-size: 1.1rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        tbody tr:hover {
+            background: rgba(106, 27, 154, 0.1);
+            transform: scale(1.01);
+        }
+
+        td {
+            padding: 18px 20px;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            border: none;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 12px 15px;
+            }
+
+            .btn-back {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        /* Мобильная таблица как карточки */
+        @media (max-width: 576px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                background: var(--card-bg);
+                margin-bottom: 15px;
+                border-radius: 12px;
+                box-shadow: 0 10px 20px var(--shadow-purple);
+                padding: 15px;
+            }
+
+            td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+            td:before {
+                content: attr(data-label) ": ";
+                position: absolute;
+                left: 15px;
+                width: 45%;
+                font-weight: 600;
+                color: var(--accent-purple);
+                text-align: left;
+            }
         }
     </style>
 </head>
 <body>
-
 <!-- Кнопка для перехода на главную страницу -->
 <a href="/" class="btn-back">На главную</a>
 
@@ -91,17 +226,16 @@
     <table>
         <thead>
         <tr>
-            <th>Название категории</th> <!-- Заголовок столбца -->
+            <th>Название категории</th>
         </tr>
         </thead>
         <tbody>
         <!-- Динамическое добавление категорий из коллекции -->
         <tr th:each="category : ${categories}">
-            <td th:text="${category.name}"></td> <!-- Выводим название категории -->
+            <td th:text="${category.name}" th:attr="data-label='Название категории'"></td>
         </tr>
         </tbody>
     </table>
 </div>
-
 </body>
 </html>

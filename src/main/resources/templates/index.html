@@ -4,225 +4,614 @@
     <!-- Устанавливаем кодировку страницы -->
     <meta charset="UTF-8">
 
-    <!-- Заголовок страницы -->
-    <title>Музей</title>
+    <!-- Адаптивность -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Подключаем стили Bootstrap для оформления страницы -->
+    <!-- Заголовок страницы -->
+    <title>Музей ИСС</title>
+
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/style.css">
+
     <style>
-        body {
-            background-color: #f9f9f9; /* Устанавливаем светлый фон */
-        }
-        .button-block {
-            margin-top: 20px; /* Увеличенный отступ сверху для кнопок */
+        /* Фиолетовая палитра музея ИСС */
+        :root {
+            --primary-bg: #2c1810;
+            --secondary-bg: #3a1f2e;
+            --accent-purple: #6a1b9a;
+            --accent-light: #ab47bc;
+            --success-green: #4caf50;
+            --warning-orange: #ff9800;
+            --danger-red: #f44336;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #2d1b69;
+            --text-light: #e1bee7;
+            --shadow-purple: rgba(106, 27, 154, 0.4);
+            --border-light: rgba(255, 255, 255, 0.2);
+            --gradient-purple: linear-gradient(135deg, #6a1b9a, #ab47bc);
         }
 
-        .nav {
-            background-color: #f8f9fa; /* Фон для навигационного меню */
-            padding: 10px;
+        * {
+            box-sizing: border-box;
         }
-        .nav .nav-link {
-            color: #007bff; /* Цвет текста для ссылок */
-            margin-right: 15px;
-            text-decoration: none; /* Убираем подчеркивание у ссылок */
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+            color: var(--text-light);
         }
-        .nav .nav-link:hover {
-            text-decoration: underline; /* Добавляем подчеркивание при наведении */
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Навигационное меню */
+        .nav-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 10px 30px var(--shadow-purple);
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 12px 24px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-purple);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-purple);
+        }
+
+        /* Главный заголовок */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            color: var(--accent-light);
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 8px 30px var(--shadow-purple);
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 6px;
+            background: var(--gradient-purple);
+            margin: 25px auto;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px var(--shadow-purple);
+        }
+
+        /* Панель действий */
+        .action-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 25px 50px var(--shadow-purple);
+            text-align: center;
+        }
+
+        /* Кнопки действий */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn-custom {
+            padding: 16px 32px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .btn-primary-custom {
+            background: var(--gradient-purple);
+            color: white;
+            box-shadow: 0 8px 25px var(--shadow-purple);
+        }
+
+        .btn-secondary-custom {
+            background: linear-gradient(45deg, #757575, #9e9e9e);
+            color: white;
+            box-shadow: 0 8px 25px rgba(117, 117, 117, 0.4);
+        }
+
+        .btn-warning-custom {
+            background: linear-gradient(45deg, var(--warning-orange), #ffb74d);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
+        }
+
+        .btn-danger-custom {
+            background: linear-gradient(45deg, var(--danger-red), #ef5350);
+            color: white;
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px var(--shadow-purple);
+        }
+
+        /* Форма поиска */
+        .search-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-light);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 16px 20px;
+            border: 2px solid var(--border-light);
+            border-radius: 25px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 0.3rem rgba(106, 27, 154, 0.25);
+            transform: scale(1.02);
+        }
+
+        /* Статистика */
+        .stats-section {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Таблица */
+        .table-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px var(--shadow-purple);
+            border: 1px solid var(--border-light);
+        }
+
+        .table-custom {
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        .table-custom thead th {
+            background: var(--gradient-purple);
+            color: white;
+            font-weight: 700;
+            padding: 20px;
+            border: none;
+            position: relative;
+        }
+
+        .table-custom tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .table-custom tbody tr:hover {
+            background: rgba(106, 27, 154, 0.1);
+            transform: scale(1.01);
+        }
+
+        .table-custom td {
+            padding: 20px;
+            vertical-align: middle;
+        }
+
+        .sortable {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .sortable::after {
+            content: '↕️';
+            margin-left: 8px;
+            opacity: 0.5;
+        }
+
+        .sortable.ascending::after {
+            content: '↑';
+            opacity: 1;
+        }
+
+        .sortable.descending::after {
+            content: '↓';
+            opacity: 1;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-custom {
+                width: 250px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-input {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            body {
+                padding: 15px;
+            }
         }
     </style>
-
 </head>
 <body>
-<div class="bg-image" style="height: 100vh; overflow: auto">
-
-    <!-- Навигационное меню со ссылками на другие страницы -->
-    <nav>
-        <ul class="nav">
-            <li class="nav-item">
-                <a class="nav-link" href="/author">Об авторе</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/categories">Категории</a>
-            </li>
+<div class="main-container">
+    <!-- Навигация -->
+    <nav class="nav-header">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="/author" class="nav-link"><i class="fas fa-user"></i> Об авторе</a></li>
+            <li class="nav-item"><a href="/categories" class="nav-link"><i class="fas fa-tags"></i> Категории</a></li>
         </ul>
     </nav>
 
-    <!-- Контейнер для кнопок -->
-    <div class="d-flex justify-content-center align-items-center p-3">
-        <!-- Кнопка для панели администратора, скрыта по умолчанию -->
-        <a id="usersButton" href="/users" class="me-2" style="display:none;">
-            <button type="button" class="btn btn-warning">Панель администратора</button>
-        </a>
-
-        <!-- Кнопка для выхода из системы -->
-        <form action="/logout" method="post" class="m-0">
-            <button type="submit" class="btn btn-danger">Выйти</button>
-        </form>
+    <!-- Hero секция -->
+    <div class="hero-section">
+        <h1>Информационно-справочная система музея</h1>
     </div>
 
-    <!-- Заголовок для страницы -->
-    <blockquote class="blockquote text-center mt-4"><h1>Информационно-справочная система музея</h1></blockquote>
-
-    <!-- Форма для поиска экспонатов -->
-    <div class="row">
-        <div class="col-md-8 offset-md-4">
-            <form id="searchForm" onsubmit="event.preventDefault(); fetchExhibit();">
-                <input type="text" name="keyword" id="keyword" size="70" placeholder="Поиск"/> <!-- Поле для ввода ключевого слова -->
-                <input type="submit" class="btn btn-success btn-sm" value="Поиск"/> <!-- Кнопка для поиска -->
-                <input type="button" class="btn btn-warning btn-sm" value="Очистить" onclick="clearSearch()"/> <!-- Кнопка для очистки поиска -->
+    <!-- Панель администратора и выход -->
+    <div class="action-panel">
+        <div class="action-buttons">
+            <a id="usersButton" href="/users" class="btn-custom btn-warning-custom" style="display:none;">
+                <i class="fas fa-cog"></i> Панель администратора
+            </a>
+            <form action="/logout" method="post" style="margin:0;">
+                <button type="submit" class="btn-custom btn-danger-custom">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </button>
             </form>
         </div>
     </div>
 
-    <!-- Кнопки "Добавить экспонат" и "Гистограмма" -->
-    <div class="button-block">
-        <blockquote class="blockquote text-center">
-            <a href="/new-exhibit">
-                <button type="button" class="btn btn-primary">Добавить экспонат</button>
-            </a>
-        </blockquote>
-        <blockquote class="blockquote text-center">
-            <a href="/histogram">
-                <button type="button" class="btn btn-secondary">Гистограмма</button>
-            </a>
-        </blockquote>
-
-        <!-- Отображение количества экспонатов в таблице -->
-        <p class="text-dark" id="productCount" style="margin-top: 20px;">
-            Количество экспонатов в таблице: <span id="productCountValue">0</span>
-        </p>
-
-        <!-- Таблица для отображения списка экспонатов -->
-        <table id="productTable" class="table table-striped table-hover">
-            <thead>
-            <tr>
-                <th scope="col" class="sortable" data-field="id">ID экспоната</th>
-                <th scope="col" class="sortable" data-field="category">Категория</th>
-                <th scope="col" class="sortable" data-field="name">Название</th>
-                <th scope="col" class="sortable" data-field="author">Автор</th>
-                <th scope="col" class="sortable" data-field="deliveryDate">Дата поставки</th>
-                <th scope="col">Действия</th>
-            </tr>
-            </thead>
-            <tbody id="productTableBody">
-            <!-- Экспонаты будут добавлены динамически через JavaScript -->
-            </tbody>
-        </table>
+    <!-- Поиск -->
+    <div class="search-section">
+        <form id="searchForm" class="search-form" onsubmit="event.preventDefault(); performClientSearch();">
+            <input type="text" id="keyword" class="search-input" placeholder="🔍 Поиск по названию, автору, категории..." />
+            <button type="submit" class="btn-custom btn-primary-custom" onclick="performClientSearch()">
+                <i class="fas fa-search"></i> Поиск
+            </button>
+            <button type="button" class="btn-custom btn-secondary-custom" onclick="clearSearch()">
+                <i class="fas fa-times"></i> Очистить
+            </button>
+        </form>
     </div>
 
-    <script type="text/javascript">
-        // Функция для получения текущего пользователя
-        async function getCurrentUser() {
-            const response = await fetch('/api/users/current');
-            if (response.ok) {
-                return await response.json(); // Возвращаем данные текущего пользователя
-            }
-            return null; // Если не удалось получить данные, возвращаем null
-        }
 
-        // Функция для проверки ролей пользователя
-        async function checkUserRoles() {
-            const user = await getCurrentUser();
-            if (user && user.roles && user.roles.some(role => role.name === 'ROLE_ADMIN')) {
-                document.getElementById('usersButton').style.display = 'inline-block'; // Показываем кнопку администрирования для администратора
-            }
-        }
+    <!-- Кнопки действий и статистика -->
+    <div class="action-panel">
+        <div class="action-buttons">
+            <a href="/new-exhibit" class="btn-custom btn-primary-custom">
+                <i class="fas fa-plus"></i> Добавить экспонат
+            </a>
+            <a href="/histogram" class="btn-custom btn-secondary-custom">
+                <i class="fas fa-chart-bar"></i> Гистограмма
+            </a>
+        </div>
+        <div class="stats-section">
+            Количество экспонатов: <span id="productCountValue" class="badge bg-purple text-white fs-5 px-3 py-2">0</span>
+        </div>
+    </div>
 
-        // Функция для очистки поля поиска
-        function clearSearch() {
-            document.getElementById('keyword').value = ''; // Очищаем поле ввода
-            fetchExhibit(); // Перезапускаем поиск с пустым запросом
-        }
+    <!-- Таблица -->
+    <div class="table-container">
+        <table id="productTable" class="table table-custom table-hover">
+            <thead>
+            <tr>
+                <th scope="col" class="sortable" data-field="id"><i class="fas fa-hashtag"></i> ID</th>
+                <th scope="col" class="sortable" data-field="category"><i class="fas fa-tags"></i> Категория</th>
+                <th scope="col" class="sortable" data-field="name"><i class="fas fa-cube"></i> Название</th>
+                <th scope="col" class="sortable" data-field="author"><i class="fas fa-user"></i> Автор</th>
+                <th scope="col" class="sortable" data-field="deliveryDate"><i class="fas fa-calendar"></i> Дата поставки</th>
+                <th scope="col"><i class="fas fa-cogs"></i> Действия</th>
+            </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+        </table>
+    </div>
+</div>
 
-        // Функция для получения Экспонатов по ключевому слову
-        async function fetchExhibit() {
-            const keyword = document.getElementById('keyword').value;
-            const response = await fetch(`/api/exhibits?keyword=${keyword}`); // Отправляем запрос на сервер с ключевым словом
-            if (response.ok) {
-                const exhibits = await response.json(); // Получаем список Экспонатов
-                updateProductTable(exhibits); // Обновляем таблицу Экспонатов
-            }
-        }
+<script type="text/javascript">
+    let allExhibits = []; // Глобальный массив всех экспонатов
 
-        // Функция для обновления таблицы Экспонатов
-        function updateProductTable(exhibits) {
-            const tableBody = document.getElementById('productTableBody');
-            tableBody.innerHTML = ''; // Очищаем таблицу перед добавлением новых данных
+    // ФУНКЦИЯ ПРИВЯЗКИ СОРТИРОВКИ
+    function attachSortingListeners() {
+        const headers = document.querySelectorAll('th.sortable');
+        const tbody = document.querySelector('#productTable tbody');
 
-            // Добавляем строки в таблицу для каждого Экспоната
-            exhibits.forEach(exhibit => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <th scope="row">${exhibit.id}</th>
-                    <td>${exhibit.category.name}</td>
-                    <td>${exhibit.name}</td>
-                    <td>${exhibit.author}</td>
-                    <td>${exhibit.deliveryDate}</td>
-                    <td>
-                        <a href="/edit-exhibit/${exhibit.id}"><button type="button" class="btn btn-info">Редактировать</button></a>
-                        <button type="button" class="btn btn-danger" onclick="deleteExhibit(${exhibit.id})">Удалить</button>
-                    </td>
-                `;
-                tableBody.appendChild(row); // Добавляем строку в таблицу
-            });
+        // очищаем старые обработчики и привязываем новые
+        headers.forEach(header => {
+            header.style.cursor = 'pointer';
+            header.title = 'Кликните для сортировки';
+            header.onclick = null; // Удаляем старые обработчики
+        });
 
-            // Обновляем количество экспонатов
-            document.getElementById('productCountValue').textContent = exhibits.length;
-        }
+        headers.forEach(header => {
+            header.addEventListener('click', function() {
+                if (tbody.rows.length === 0) {
+                    console.log('📋 Нет данных для сортировки');
+                    return;
+                }
 
-        // Функция для удаления экспоната
-        async function deleteExhibit(id) {
-            const response = await fetch(`/api/exhibits/${id}`, {
-                method: 'DELETE', // Метод для удаления
-            });
-            if (response.ok) {
-                fetchExhibit(); // Обновляем таблицу после удаления экспоната
-            } else {
-                alert('Ошибка при удалении экспоната'); // Ошибка при удалении экспоната
-            }
-        }
+                const fieldIndex = Array.from(headers).indexOf(header);
+                const rows = Array.from(tbody.rows);
+                const isAscending = header.classList.contains('ascending');
 
-        // Загрузка данных при запуске страницы
-        window.onload = async function() {
-            await checkUserRoles(); // Проверяем роли пользователя
-            await fetchExhibit(); // Загружаем Экспонаты при загрузке страницы
-        };
+                // Меняем направление сортировки
+                header.classList.remove('ascending', 'descending');
+                header.classList.add(isAscending ? 'descending' : 'ascending');
 
-        // Сортировка таблицы
-        document.addEventListener('DOMContentLoaded', function () {
-            const table = document.getElementById('productTable');
-            const headers = table.querySelectorAll('th.sortable');
-            const tbody = table.querySelector('tbody');
+                // Сортируем строки
+                rows.sort((a, b) => {
+                    const aText = a.cells[fieldIndex].textContent.trim();
+                    const bText = b.cells[fieldIndex].textContent.trim();
 
-            headers.forEach(header => {
-                header.addEventListener('click', () => {
-                    const fieldIndex = Array.from(headers).indexOf(header);
-                    const rows = Array.from(tbody.rows);
-
-                    const isAscending = header.classList.contains('ascending');
-                    header.classList.toggle('ascending', !isAscending);
-                    header.classList.toggle('descending', isAscending);
-
-                    rows.sort((a, b) => {
-                        const aText = a.cells[fieldIndex].textContent.trim();
-                        const bText = b.cells[fieldIndex].textContent.trim();
-
-                        if (isNaN(aText) || isNaN(bText)) {
-                            // Сравнение строк
-                            return isAscending ? aText.localeCompare(bText) : bText.localeCompare(aText);
-                        }
-                        // Сравнение чисел
-                        return isAscending ? aText - bText : bText - aText;
-                    });
-
-                    // Добавляем отсортированные строки обратно в таблицу
-                    rows.forEach(row => tbody.appendChild(row));
+                    if (!isNaN(aText) && !isNaN(bText)) {
+                        // ЧИСЛА
+                        return isAscending ? parseFloat(aText) - parseFloat(bText) : parseFloat(bText) - parseFloat(aText);
+                    }
+                    // ТЕКСТ
+                    return isAscending ? aText.localeCompare(bText) : bText.localeCompare(aText);
                 });
+
+                // Применяем сортировку
+                rows.forEach(row => tbody.appendChild(row));
+                console.log(`🔄 Сортировка по колонке ${fieldIndex + 1}: ${isAscending ? '↑ ВОСХОДЯЩАЯ' : '↓ НИСХОДЯЩАЯ'}`);
             });
         });
-    </script>
-</div>
+    }
+
+    // Загрузка всех данных при старте
+    async function loadAllExhibits() {
+        try {
+            const response = await fetch('/api/exhibits');
+            if (response.ok) {
+                allExhibits = await response.json();
+                console.log('Загружено экспонатов:', allExhibits.length);
+                updateProductTable(allExhibits);
+            } else {
+                allExhibits = [];
+                updateProductTable([]);
+            }
+        } catch (error) {
+            console.error('Ошибка загрузки:', error);
+            allExhibits = [];
+        }
+    }
+
+    // КЛИЕНТСКИЙ ПОИСК ПО НАЗВАНИЮ + КАТЕГОРИИ + АВТОРУ
+    function performClientSearch() {
+        const keyword = document.getElementById('keyword').value.trim().toLowerCase();
+
+        if (!keyword) {
+            updateProductTable(allExhibits);
+            return;
+        }
+
+        // ПОИСК ПО ВСЕМ ПОЛЯМ
+        const filteredExhibits = allExhibits.filter(exhibit => {
+            const categoryName = exhibit.category?.name || '';
+            return (
+                exhibit.name.toLowerCase().includes(keyword) ||           // Название
+                categoryName.toLowerCase().includes(keyword) ||           // Категория
+                exhibit.author.toLowerCase().includes(keyword)            // Автор
+            );
+        });
+
+        console.log(`🔍 Найдено по "${keyword}":`, filteredExhibits.length);
+        updateProductTable(filteredExhibits);
+    }
+
+    function clearSearch() {
+        document.getElementById('keyword').value = '';
+        updateProductTable(allExhibits);
+    }
+
+    // updateProductTable С ПРИВЯЗКОЙ СОРТИРОВКИ
+    function updateProductTable(exhibits) {
+        const tableBody = document.getElementById('productTableBody');
+        tableBody.innerHTML = '';
+
+        exhibits.forEach(exhibit => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <th scope="row">${exhibit.id || ''}</th>
+                <td><span class="badge bg-purple text-white">${exhibit.category?.name || 'Без категории'}</span></td>
+                <td>${exhibit.name || ''}</td>
+                <td>${exhibit.author || ''}</td>
+                <td><span class="badge bg-light text-dark">${exhibit.deliveryDate || ''}</span></td>
+                <td>
+                    <a href="/edit-exhibit/${exhibit.id}" class="btn btn-info btn-sm me-1">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <button class="btn btn-danger btn-sm" onclick="deleteExhibit(${exhibit.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        const countElement = document.getElementById('productCountValue');
+        if (countElement) {
+            countElement.textContent = exhibits.length;
+        }
+
+        // Привязываем сортировку после обновления таблицы!
+        setTimeout(attachSortingListeners, 50);
+    }
+
+    async function deleteExhibit(id) {
+        if (confirm('Удалить экспонат?')) {
+            try {
+                const response = await fetch(`/api/exhibits/${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    loadAllExhibits(); // Перезагружаем данные
+                }
+            } catch (error) {
+                alert('Ошибка удаления');
+            }
+        }
+    }
+
+    async function getCurrentUser() {
+        try {
+            const response = await fetch('/api/users/current');
+            if (response.ok) return await response.json();
+            return null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    async function checkUserRoles() {
+        try {
+            const user = await getCurrentUser();
+            const usersButton = document.getElementById('usersButton');
+            if (user && user.roles && user.roles.some(role => role.name === 'ROLE_ADMIN')) {
+                usersButton.style.display = 'inline-flex';
+            }
+        } catch (e) {
+            console.log('Проверка ролей недоступна');
+        }
+    }
+
+    // инициализация
+    window.addEventListener('load', async function() {
+        console.log('🚀 Инициализация главной страницы');
+        await checkUserRoles();
+        await loadAllExhibits();
+    });
+
+    // ПОИСК ПО ENTER + REALTIME
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('keyword');
+        if (searchInput) {
+            // Enter
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    performClientSearch();
+                }
+            });
+
+            // REALTIME поиск при вводе (debounce 300ms)
+            let timeout;
+            searchInput.addEventListener('input', function() {
+                clearTimeout(timeout);
+                timeout = setTimeout(performClientSearch, 300);
+            });
+        }
+    });
+</script>
 </body>
 </html>

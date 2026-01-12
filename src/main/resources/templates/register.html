@@ -1,89 +1,449 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="https://www.thymeleaf.org">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <!-- Устанавливаем кодировку страницы -->
     <meta charset="UTF-8">
 
+    <!-- Адаптивность -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <!-- Заголовок страницы -->
-    <title>Регистрация - Информационно-справочная ситема музея</title>
+    <title>Регистрация | Музей ИСС</title>
 
-    <!-- Подключаем внешний стиль CSS -->
-    <link href="/style.css" rel="stylesheet" type="text/css">
+    <!-- Bootstrap 5.1.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <!-- Подключаем Bootstrap для работы с JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        /* Фиолетовая палитра музея ИСС */
+        :root {
+            --primary-bg: #2c1810;
+            --secondary-bg: #3a1f2e;
+            --accent-purple: #6a1b9a;
+            --accent-light: #ab47bc;
+            --success-green: #4caf50;
+            --danger-red: #f44336;
+            --warning-orange: #ff9800;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --text-dark: #2d1b69;
+            --text-light: #e1bee7;
+            --shadow-purple: rgba(106, 27, 154, 0.5);
+            --shadow-glow: rgba(171, 71, 188, 0.6);
+            --border-light: rgba(255, 255, 255, 0.3);
+            --gradient-purple: linear-gradient(135deg, #6a1b9a 0%, #ab47bc 50%, #8e24aa 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, var(--primary-bg) 0%, var(--secondary-bg) 30%, #1a0f28 70%, var(--accent-purple) 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(171, 71, 188, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(106, 27, 154, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(138, 36, 170, 0.15) 0%, transparent 50%);
+            animation: float 25s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(15px) rotate(240deg); }
+        }
+
+        /* Контейнер формы */
+        .form-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(35px);
+            border-radius: 35px;
+            padding: 60px 50px;
+            box-shadow:
+                0 45px 100px var(--shadow-purple),
+                0 20px 60px var(--shadow-glow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--border-light);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-purple);
+            border-radius: 35px 35px 0 0;
+        }
+
+        /* Логотип */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .logo-icon {
+            font-size: 5rem;
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 12px 35px var(--shadow-purple));
+            animation: pulseGlow 3s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 12px 35px var(--shadow-purple));
+            }
+            50% {
+                transform: scale(1.08);
+                filter: drop-shadow(0 20px 50px var(--shadow-glow));
+            }
+        }
+
+        .main-title {
+            color: var(--text-dark);
+            font-size: 2.4rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: -0.8px;
+        }
+
+        .subtitle {
+            color: var(--accent-purple);
+            font-size: 1.15rem;
+            opacity: 0.95;
+            margin-bottom: 0;
+        }
+
+        /* Ошибки сервера */
+        .server-error {
+            border-radius: 20px;
+            padding: 18px 25px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            border-left: 6px solid var(--danger-red);
+            background: linear-gradient(45deg, rgba(244, 67, 54, 0.15), rgba(239, 83, 80, 0.15));
+            color: var(--danger-red);
+            animation: shake 0.6s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* Поля формы */
+        .form-group {
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            letter-spacing: 0.2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 20px 28px;
+            border: 2px solid var(--border-light);
+            border-radius: 22px;
+            font-size: 1.15rem;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--text-dark);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 68px;
+            backdrop-filter: blur(12px);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow:
+                0 0 0 0.4rem rgba(106, 27, 154, 0.25),
+                0 15px 45px var(--shadow-glow);
+            transform: translateY(-3px);
+            background: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(45, 27, 105, 0.55);
+        }
+
+        /* Проверка пароля */
+        #passwordMatchMessage {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 8px;
+            padding: 10px 15px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        #passwordMatchMessage.match {
+            background: rgba(76, 175, 80, 0.15);
+            color: var(--success-green);
+            border: 2px solid var(--success-green);
+        }
+
+        #passwordMatchMessage.mismatch {
+            background: rgba(244, 67, 54, 0.15);
+            color: var(--danger-red);
+            border: 2px solid var(--danger-red);
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Кнопка регистрации */
+        .btn-register {
+            width: 100%;
+            padding: 24px;
+            background: var(--gradient-purple);
+            color: white;
+            border: none;
+            border-radius: 28px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 18px 50px var(--shadow-purple);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .btn-register:hover:not(:disabled) {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 70px var(--shadow-glow);
+        }
+
+        .btn-register:active {
+            transform: translateY(-3px);
+        }
+
+        .btn-register::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: left 0.8s;
+        }
+
+        .btn-register:hover::before {
+            left: 100%;
+        }
+
+        /* Ссылка на логин */
+        .login-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 16px 30px;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            background: rgba(106, 27, 154, 0.15);
+        }
+
+        .login-link:hover {
+            color: white;
+            background: var(--gradient-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px var(--shadow-purple);
+            border-color: var(--accent-light);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 576px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-container {
+                padding: 45px 30px;
+                margin: 10px;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .logo-icon {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
-<div class="bg-image">
-    <div class="form-container">
-        <!-- Заголовок системы -->
-        <blockquote class="blockquote text-center">
-            <h1>Музей</h1>
-            <h2 class="mt-5">Регистрация</h2>
-
-            <div class="container">
-
-                <!-- Форма регистрации -->
-                <form class="form-group mt-4" method="post" th:action="@{/register}">
-
-                    <!-- Поле для ввода логина пользователя -->
-                    <div class="form-group">
-                        <label for="username">Имя пользователя*</label>
-                        <input class="form-control" id="username" name="username" type="text" required />
-                        <!-- Отображаем ошибку, если e mail уже существует -->
-                        <div th:if="${UsernameError}" class="alert alert-danger" style="color: red;">
-                            <span th:text="${UsernameError}"></span>
-                        </div>
-                    </div>
-
-                    <!-- Поле для ввода пароля -->
-                    <div class="form-group">
-                        <label for="password">Пароль*</label>
-                        <input class="form-control" id="password" name="password" type="password" required />
-                    </div>
-
-                    <!-- Поле для подтверждения пароля -->
-                    <div class="form-group">
-                        <label for="confirmPassword">Подтверждение пароля*</label>
-                        <input class="form-control" id="confirmPassword" name="confirmPassword" type="password" required />
-                        <!-- Сообщение о совпадении паролей -->
-                        <span id="passwordMatchMessage"></span>
-                    </div>
-
-
-                    <!-- Кнопка для отправки формы -->
-                    <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
-                </form>
-
-                <!-- Ссылка для перехода на страницу входа -->
-                <form action="/login" method="get" class="mt-3 text-center">
-                    <a href="/login" class="link-primary">Уже есть аккаунт? Войти</a>
-                </form>
-
-            </div>
-        </blockquote>
+<div class="form-container">
+    <!-- Логотип -->
+    <div class="logo-section">
+        <div class="logo-icon">
+            <i class="fas fa-user-plus"></i>
+        </div>
+        <h1 class="main-title">Музей ИСС</h1>
+        <p class="subtitle">Создайте аккаунт для доступа к системе</p>
     </div>
+
+    <!-- Ошибка сервера -->
+    <div th:if="${UsernameError}" class="server-error">
+        <i class="fas fa-exclamation-triangle me-3"></i>
+        <span th:text="${UsernameError}"></span>
+    </div>
+
+    <!-- Форма регистрации -->
+    <form class="form-group" method="post" th:action="@{/register}">
+        <!-- Логин -->
+        <div class="form-group">
+            <label for="username">
+                <i class="fas fa-user me-2"></i>Имя пользователя *
+            </label>
+            <input class="form-control"
+                   id="username"
+                   name="username"
+                   type="text"
+                   placeholder="Введите логин"
+                   required />
+        </div>
+
+        <!-- Пароль -->
+        <div class="form-group">
+            <label for="password">
+                <i class="fas fa-lock me-2"></i>Пароль *
+            </label>
+            <input class="form-control"
+                   id="password"
+                   name="password"
+                   type="password"
+                   placeholder="Создайте пароль"
+                   required />
+        </div>
+
+        <!-- Подтверждение пароля -->
+        <div class="form-group">
+            <label for="confirmPassword">
+                <i class="fas fa-lock me-2"></i>Подтверждение пароля *
+            </label>
+            <input class="form-control"
+                   id="confirmPassword"
+                   name="confirmPassword"
+                   type="password"
+                   placeholder="Повторите пароль"
+                   required />
+            <div id="passwordMatchMessage"></div>
+        </div>
+
+        <!-- Кнопка регистрации -->
+        <button class="btn-register" type="submit">
+            <i class="fas fa-user-check me-2"></i>
+            Зарегистрироваться
+        </button>
+    </form>
+
+    <!-- Ссылка на вход -->
+    <a href="/login" class="login-link">
+        <i class="fas fa-sign-in-alt me-2"></i>
+        Уже есть аккаунт? Войти
+    </a>
 </div>
 
 <script>
-    // Скрипт для проверки совпадения паролей
-    document.getElementById('confirmPassword').addEventListener('input', function () {
-        var password = document.getElementById('password').value;
-        var confirmPassword = document.getElementById('confirmPassword').value;
-        var message = document.getElementById('passwordMatchMessage');
+    // Улучшенная проверка паролей в реальном времени
+    const passwordField = document.getElementById('password');
+    const confirmPasswordField = document.getElementById('confirmPassword');
+    const passwordMatchMessage = document.getElementById('passwordMatchMessage');
 
-        // Если пароли совпадают
-        if (password === confirmPassword) {
-            message.style.color = 'green';  // Цвет текста — зелёный
-            message.textContent = 'Пароли совпадают';
-        } else {
-            message.style.color = 'red';  // Цвет текста — красный
-            message.textContent = 'Пароли не совпадают';
+    function checkPasswordMatch() {
+        const password = passwordField.value;
+        const confirmPassword = confirmPasswordField.value;
+
+        passwordMatchMessage.textContent = '';
+        passwordMatchMessage.className = '';
+
+        if (confirmPassword.length > 0) {
+            if (password === confirmPassword) {
+                passwordMatchMessage.textContent = 'Пароли совпадают';
+                passwordMatchMessage.className = 'match';
+            } else {
+                passwordMatchMessage.textContent = 'Пароли не совпадают';
+                passwordMatchMessage.className = 'mismatch';
+            }
+        }
+    }
+
+    // Проверяем при вводе
+    confirmPasswordField.addEventListener('input', checkPasswordMatch);
+    passwordField.addEventListener('input', checkPasswordMatch);
+
+    // Дополнительная проверка при отправке
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const password = passwordField.value;
+        const confirmPassword = confirmPasswordField.value;
+
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            passwordMatchMessage.textContent = '❌ Пароли должны совпадать!';
+            passwordMatchMessage.className = 'mismatch';
+            confirmPasswordField.focus();
         }
     });
 </script>
-
 </body>
 </html>

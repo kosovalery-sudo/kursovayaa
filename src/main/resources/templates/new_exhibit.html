@@ -4,101 +4,453 @@
     <!-- Устанавливаем кодировку страницы -->
     <meta charset="UTF-8">
 
-    <!-- Заголовок страницы -->
-    <title>Добавить экспонат</title>
+    <!-- Адаптивность -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Подключаем стили Bootstrap для оформления формы -->
+    <!-- Заголовок страницы -->
+    <title>Добавить экспонат | Музей ИСС</title>
+
+    <!-- Bootstrap 5.1.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        /* Фиолетовая палитра музея ИСС */
+        :root {
+            --primary-bg: #2c1810;
+            --secondary-bg: #3a1f2e;
+            --accent-purple: #6a1b9a;
+            --accent-light: #ab47bc;
+            --success-green: #4caf50;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #2d1b69;
+            --text-light: #e1bee7;
+            --shadow-purple: rgba(106, 27, 154, 0.4);
+            --shadow-success: rgba(76, 175, 80, 0.4);
+            --border-light: rgba(255, 255, 255, 0.2);
+            --gradient-purple: linear-gradient(135deg, #6a1b9a, #ab47bc);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+            color: var(--text-light);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Кнопка "Назад" */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-purple);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px var(--shadow-purple);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px var(--shadow-purple);
+            color: white;
+        }
+
+        .btn-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-back:hover::before {
+            left: 100%;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Заголовок */
+        .form-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .form-icon {
+            font-size: 4.5rem;
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 30px var(--shadow-purple));
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        h2 {
+            color: var(--accent-light);
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 0 8px 30px var(--shadow-purple);
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Форма */
+        .form-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow:
+                0 40px 80px var(--shadow-purple),
+                0 20px 50px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.6);
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-purple);
+            border-radius: 30px 30px 0 0;
+        }
+
+        /* Поля формы */
+        .form-floating {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            color: var(--text-dark);
+            font-weight: 600;
+            padding-left: 15px;
+            font-size: 1.1rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid var(--border-light);
+            border-radius: 20px;
+            padding: 20px 25px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 65px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent-purple);
+            box-shadow:
+                0 0 0 0.4rem rgba(106, 27, 154, 0.25),
+                0 12px 35px var(--shadow-purple);
+            transform: translateY(-3px);
+            background: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(45, 27, 105, 0.6);
+        }
+
+        /* Кнопка добавления */
+        .btn-add {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(45deg, var(--success-green), #66bb6a);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 15px 40px var(--shadow-success);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-add:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn-add:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-add::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn-add:not(:disabled):hover::before {
+            left: 100%;
+        }
+
+        /* Состояния загрузки */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 12px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .notification {
+            border-radius: 20px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            border: none;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+
+        .notification.success {
+            background: linear-gradient(45deg, rgba(76, 175, 80, 0.2), rgba(102, 187, 106, 0.2));
+            color: var(--success-green);
+            border-left: 6px solid var(--success-green);
+        }
+
+        .notification.error {
+            background: linear-gradient(45deg, rgba(244, 67, 54, 0.2), rgba(239, 83, 80, 0.2));
+            color: var(--danger-red);
+            border-left: 6px solid var(--danger-red);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .form-card {
+                padding: 40px 25px;
+                margin: 0 10px;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="container mt-4">
-    <!-- Заголовок страницы -->
-    <h2>Добавить экспонат</h2>
+<!-- Кнопка назад -->
+<a href="/" class="btn-back">
+    <i class="fas fa-arrow-left"></i>
+    На главную
+</a>
 
-    <!-- Форма для добавления экспоната -->
-    <form id="addProductForm">
-        <!-- Поле для ввода названия экспоната -->
-        <div class="mb-3">
-            <label for="name" class="form-label">Название экспоната</label>
-            <input type="text" class="form-control" id="name" required> <!-- Поле обязательно для заполнения -->
+<div class="main-container">
+    <!-- Заголовок -->
+    <div class="form-header">
+        <div class="form-icon">
+            <i class="fas fa-plus-circle"></i>
         </div>
+        <h2>Добавить экспонат</h2>
+        <p class="subtitle">Заполните форму для создания нового экспоната</p>
+    </div>
 
-        <!-- Поле для выбора категории экспоната -->
-        <div class="mb-3">
-            <label for="category" class="form-label">Категория</label>
-            <select class="form-control" id="category" required>
-                <option value="" disabled selected>Выберите категорию</option> <!-- Дефолтная строка выбора -->
-                <!-- Категории будут добавлены через JavaScript -->
-            </select>
-        </div>
+    <!-- Уведомления -->
+    <div id="successNotification" class="notification success"></div>
+    <div id="errorNotification" class="notification error"></div>
 
-        <!-- Поле для ввода производителя экспоната -->
-        <div class="mb-3">
-            <label for="author" class="form-label">Автор</label>
-            <input type="text" class="form-control" id="author" required>
-        </div>
+    <!-- Форма -->
+    <div class="form-card">
+        <form id="addProductForm">
+            <!-- Название -->
+            <div class="form-floating">
+                <input type="text" class="form-control" id="name" placeholder="Название экспоната" required />
+                <label for="name">
+                    <i class="fas fa-cube me-2"></i>Название экспоната
+                </label>
+            </div>
 
-        <!-- Поле для ввода даты поставки экспоната -->
-        <div class="mb-3">
-            <label for="deliveryDate" class="form-label">Дата поставки</label>
-            <input type="date" class="form-control" id="deliveryDate" required> <!-- Поле для ввода даты -->
-        </div>
+            <!-- Категория -->
+            <div class="form-floating">
+                <select class="form-select" id="category" required>
+                    <option value="" disabled selected>Выберите категорию</option>
+                </select>
+                <label for="category">
+                    <i class="fas fa-tags me-2"></i>Категория
+                </label>
+            </div>
 
-        <!-- Кнопка для отправки формы -->
-        <button type="submit" class="btn btn-primary">Добавить экспонат</button>
-    </form>
+            <!-- Автор -->
+            <div class="form-floating">
+                <input type="text" class="form-control" id="author" placeholder="Автор" required />
+                <label for="author">
+                    <i class="fas fa-user me-2"></i>Автор
+                </label>
+            </div>
+
+            <!-- Дата поставки -->
+            <div class="form-floating">
+                <input type="date" class="form-control" id="deliveryDate" required />
+                <label for="deliveryDate">
+                    <i class="fas fa-calendar me-2"></i>Дата поставки
+                </label>
+            </div>
+
+            <!-- Кнопка -->
+            <button type="submit" class="btn-add" id="submitBtn">
+                    <span id="btnText">
+                        <i class="fas fa-plus me-2"></i>
+                        Добавить экспонат
+                    </span>
+                <span id="loadingSpinner" class="loading-spinner" style="display: none;"></span>
+            </button>
+        </form>
+    </div>
 </div>
 
 <script type="text/javascript">
-    // Функция для загрузки категорий экспонатов с сервера
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const successNotification = document.getElementById('successNotification');
+    const errorNotification = document.getElementById('errorNotification');
+
+    // Показать уведомление
+    function showNotification(message, type) {
+        const notification = type === 'success' ? successNotification : errorNotification;
+        notification.textContent = message;
+        notification.style.display = 'block';
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 5000);
+    }
+
+    // Загрузка категорий
     async function loadCategories() {
-        const response = await fetch('/api/categories');  // Запрос на получение категорий
-        if (response.ok) {
-            const categories = await response.json();  // Получаем данные категорий
-            const categorySelect = document.getElementById('category');
-            categories.forEach(category => {
-                const option = document.createElement('option');
-                option.value = category.id;  // Устанавливаем ID категории
-                option.textContent = category.name;  // Название категории
-                categorySelect.appendChild(option);  // Добавляем опцию в выпадающий список
-            });
-        } else {
-            alert('Не удалось загрузить категории');  // Сообщение об ошибке при загрузке категорий
+        try {
+            const response = await fetch('/api/categories');
+            if (response.ok) {
+                const categories = await response.json();
+                const categorySelect = document.getElementById('category');
+                categories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category.id;
+                    option.textContent = category.name;
+                    categorySelect.appendChild(option);
+                });
+            } else {
+                showNotification('Не удалось загрузить категории', 'error');
+            }
+        } catch (error) {
+            showNotification('Ошибка соединения', 'error');
         }
     }
 
-    // Обработчик отправки формы
+    // Обработчик формы
     document.getElementById('addProductForm').addEventListener('submit', async function(event) {
-        event.preventDefault();  // Отменяем стандартное поведение формы
+        event.preventDefault();
 
-        // Создаем объект с данными экспоната из формы
-        const productData = {
-            name: document.getElementById('name').value,
-            category: { id: document.getElementById('category').value },
-            author: document.getElementById('author').value,
-            deliveryDate: document.getElementById('deliveryDate').value,
-        };
+        // Показать загрузку
+        submitBtn.disabled = true;
+        btnText.style.display = 'none';
+        loadingSpinner.style.display = 'inline-block';
 
-        // Отправляем данные экспоната на сервер
-        const response = await fetch('/api/exhibits', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(productData),  // Преобразуем данные экспоната в JSON
-        });
+        try {
+            const productData = {
+                name: document.getElementById('name').value,
+                category: { id: document.getElementById('category').value },
+                author: document.getElementById('author').value,
+                deliveryDate: document.getElementById('deliveryDate').value,
+            };
 
-        if (response.ok) {
-            alert('экспонат добавлен');  // Сообщение об успешном добавлении экспоната
-            window.location.href = '/'; // Перенаправляем на главную страницу
-        } else {
-            alert('Ошибка при добавлении экспоната');  // Сообщение об ошибке при добавлении экспоната
+            const response = await fetch('/api/exhibits', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(productData),
+            });
+
+            if (response.ok) {
+                showNotification('Экспонат успешно добавлен!', 'success');
+                setTimeout(() => window.location.href = '/', 1500);
+            } else {
+                showNotification('Ошибка при добавлении экспоната', 'error');
+            }
+        } catch (error) {
+            showNotification('Ошибка соединения с сервером', 'error');
+        } finally {
+            // Скрыть загрузку
+            submitBtn.disabled = false;
+            btnText.style.display = 'inline-block';
+            loadingSpinner.style.display = 'none';
         }
     });
 
-    // Загружаем категории при загрузке страницы
-    window.onload = loadCategories;
+    // Инициализация
+    window.addEventListener('load', loadCategories);
 </script>
 </body>
 </html>

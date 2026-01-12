@@ -1,106 +1,438 @@
-/* Фон страницы */
-.bg-image {
-    background-color: #f5f5f5; /* Нейтральный светло-серый цвет */
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* Цвета фона */
+:root {
+    --primary-bg: #2c1810;          /* Основной тёмно-фиолетовый фон */
+    --secondary-bg: #3a1f2e;        /* Вторичный фиолетовый градиент */
+    --accent-purple: #6a1b9a;       /* Главный акцентный цвет */
+    --accent-light: #ab47bc;        /* Светлый акцент */
+
+    /* Служебные цвета */
+    --success-green: #4caf50;       /* Успешные операции */
+    --warning-orange: #ff9800;      /* Предупреждения */
+    --danger-red: #f44336;          /* Ошибки и удаление */
+
+    /* Стеклянные фоны */
+    --card-bg: rgba(255, 255, 255, 0.95);  /* Белая карточка */
+    --glass-bg: rgba(255, 255, 255, 0.1);  /* Полупрозрачный фон */
+
+    /* Тексты */
+    --text-dark: #2d1b69;           /* Тёмный текст */
+    --text-light: #e1bee7;          /* Светлый текст */
+
+    /* Тени */
+    --shadow-purple: rgba(106, 27, 154, 0.4);   /* Фиолетовая тень */
+    --shadow-glow: rgba(171, 71, 188, 0.6);     /* Свечение */
+
+    /* Границы */
+    --border-light: rgba(255, 255, 255, 0.3);   /* Светлая граница */
+    --border-glass: rgba(255, 255, 255, 0.2);   /* Стеклянная граница */
+
+    /* Градиенты */
+    --gradient-purple: linear-gradient(135deg, #6a1b9a 0%, #ab47bc 50%, #8e24aa 100%);
 }
 
-/* Контейнер для формы */
-.form-container {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+/* Шрифт и фон всех страниц */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Современный шрифт */
+    background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%); /* Фиолетовый градиент */
+    min-height: 100vh; /* Минимальная высота на весь экран */
+    margin: 0; /* Убираем отступы */
+    padding: var(--spacing-xl) var(--spacing-md); /* Отступы по краям */
+    color: var(--text-light); /* Светлый текст */
+    line-height: 1.6; /* Межстрочный интервал */
+}
+
+/* Общие стили для всех кнопок проекта */
+.btn-custom {
+    display: inline-flex; /* Flex для иконок */
+    align-items: center; /* Вертикальное выравнивание */
+    gap: var(--spacing-sm); /* Отступ между иконкой и текстом */
+    padding: var(--spacing-md) var(--spacing-lg); /* Внутренние отступы */
+    border-radius: var(--border-radius); /* Скругление */
+    font-weight: 700; /* Полужирный */
+    font-size: 1.1rem; /* Размер текста */
+    border: none; /* Убираем границу */
+    cursor: pointer; /* Курсор руки */
+    text-decoration: none; /* Без подчёркивания */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Плавная анимация */
+    position: relative; /* Для эффекта свечения */
+    overflow: hidden; /* Скрываем переполнение */
+    min-height: 56px; /* Минимальная высота */
+}
+
+/* Эффект световой волны на кнопках */
+.btn-custom::before {
+    content: ''; /* Пустой псевдоэлемент */
+    position: absolute; /* Абсолютное позиционирование */
+    top: 0;
+    left: -100%; /* Начинаем слева */
     width: 100%;
-    max-width: 400px;
-    margin: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Центрируем содержимое по горизонтали */
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); /* Световая полоса */
+    transition: left 0.6s; /* Плавное движение */
+}
+
+/* Анимация световой волны при наведении */
+.btn-custom:hover::before {
+    left: 100%; /* Движение вправо */
+}
+
+/* Основная фиолетовая кнопка */
+.btn-primary-custom {
+    background: var(--gradient-purple); /* Фиолетовый градиент */
+    color: white; /* Белый текст */
+    box-shadow: 0 8px 25px var(--shadow-purple); /* Фиолетовая тень */
+}
+
+/* Эффект подъёма основной кнопки */
+.btn-primary-custom:hover {
+    transform: translateY(-4px); /* Поднимаем вверх */
+    box-shadow: 0 16px 40px var(--shadow-purple); /* Увеличиваем тень */
+}
+
+/* Специальная кнопка возврата на главную */
+.btn-back {
+    display: inline-flex; /* Flex-контейнер */
+    align-items: center; /* Центрируем по вертикали */
+    gap: var(--spacing-sm); /* Отступ для иконки */
+    background: var(--gradient-purple); /* Фиолетовый градиент */
+    color: white; /* Белый текст */
+    padding: var(--spacing-md) var(--spacing-lg); /* Отступы */
+    border-radius: var(--border-radius); /* Скругление */
+    text-decoration: none; /* Без подчёркивания */
+    font-weight: 700; /* Полужирный */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Плавная анимация */
+    box-shadow: 0 8px 25px var(--shadow-purple); /* Тень */
+    margin-bottom: var(--spacing-xl); /* Отступ снизу */
+}
+
+/* Стеклянные карточки для контента */
+.card-glass {
+    background: var(--card-bg); /* Полупрозрачный белый */
+    backdrop-filter: blur(25px); /* Эффект размытия */
+    border-radius: var(--border-radius); /* Скругление */
+    border: 1px solid var(--border-glass); /* Стеклянная граница */
+    box-shadow: 0 25px 60px var(--shadow-purple); /* Многослойная тень */
+    padding: var(--spacing-xl); /* Внутренние отступы */
+    margin-bottom: var(--spacing-xl); /* Отступ снизу */
+    position: relative; /* Для псевдоэлемента */
+    overflow: hidden; /* Скрываем переполнение */
+}
+
+/* Верхняя цветная полоса карточки */
+.card-glass::before {
+    content: ''; /* Пустой псевдоэлемент */
+    position: absolute; /* Абсолютное позиционирование */
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px; /* Высота полосы */
+    background: var(--gradient-purple); /* Фиолетовый градиент */
 }
 
 /* Группы полей формы */
 .form-group {
-    margin-bottom: 15px;
-    width: 100%; /* Обеспечиваем, что элементы формы занимают всю ширину */
+    margin-bottom: var(--spacing-lg); /* Отступ снизу */
 }
 
-/* Стиль для полей ввода */
-input[type="text"], input[type="password"] {
+/* Подписи к полям */
+.form-label {
+    color: var(--text-dark); /* Тёмный текст */
+    font-weight: 700; /* Полужирный */
+    margin-bottom: var(--spacing-sm); /* Отступ снизу */
+    font-size: 1.1rem; /* Размер текста */
+    display: block; /* Блочный элемент */
+}
+
+/* Поля ввода и выпадающие списки */
+.form-control, .form-select {
+    width: 100%; /* Полная ширина */
+    padding: var(--spacing-lg) var(--spacing-lg); /* Отступы */
+    border: 2px solid var(--border-light); /* Светлая граница */
+    border-radius: var(--border-radius-sm); /* Скругление */
+    font-size: 1.1rem; /* Размер текста */
+    background: rgba(255, 255, 255, 0.9); /* Полупрозрачный фон */
+    color: var(--text-dark); /* Тёмный текст */
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Плавная анимация */
+    height: 65px; /* Фиксированная высота */
+}
+
+/* Эффект фокуса на полях */
+.form-control:focus, .form-select:focus {
+    outline: none; /* Убираем стандартный outline */
+    border-color: var(--accent-purple); /* Фиолетовая граница */
+    box-shadow: 0 0 0 0.4rem rgba(106, 27, 154, 0.25); /* Свечение */
+    transform: translateY(-2px); /* Поднимаем поле */
+    background: white; /* Полностью белый фон */
+}
+
+/* Стеклянная навигационная панель */
+.nav-glass {
+    background: var(--glass-bg); /* Полупрозрачный фон */
+    backdrop-filter: blur(20px); /* Размытие */
+    border-radius: var(--border-radius); /* Скругление */
+    padding: var(--spacing-lg); /* Отступы */
+    margin-bottom: var(--spacing-xl); /* Отступ снизу */
+    border: 1px solid var(--border-glass); /* Граница */
+    box-shadow: 0 15px 40px var(--shadow-purple); /* Тень */
+}
+
+/* Список навигации */
+.nav-list {
+    display: flex; /* Flex-контейнер */
+    justify-content: center; /* Центрируем */
+    gap: var(--spacing-lg); /* Отступы между пунктами */
+    list-style: none; /* Убираем маркеры */
+    padding: 0; /* Убираем отступы */
+    margin: 0; /* Убираем отступы */
+    flex-wrap: wrap; /* Перенос на новую строку */
+}
+
+/* Ссылки навигации */
+.nav-link {
+    color: var(--accent-light); /* Светлый акцент */
+    text-decoration: none; /* Без подчёркивания */
+    font-weight: 700; /* Полужирный */
+    padding: var(--spacing-md); /* Отступы */
+    border-radius: var(--border-radius-sm); /* Скругление */
+    transition: all 0.3s ease; /* Плавная анимация */
+    position: relative; /* Для псевдоэлемента */
+    overflow: hidden; /* Скрываем переполнение */
+}
+
+/* Фон ссылки при наведении */
+.nav-link::before {
+    content: ''; /* Пустой псевдоэлемент */
+    position: absolute; /* Абсолютное позиционирование */
+    top: 0;
+    left: -100%; /* Слева за пределами */
     width: 100%;
-    padding: 10px;
-    margin: 5px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    height: 100%;
+    background: var(--gradient-purple); /* Фиолетовый градиент */
+    transition: left 0.4s ease; /* Плавное появление */
+    z-index: -1; /* Под текстом */
+    border-radius: var(--border-radius-sm); /* Скругление */
 }
 
-/* Кнопки */
-button, .btn {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: background-color 0.3s;
+/* Анимация наведения на ссылку */
+.nav-link:hover::before {
+    left: 0; /* Показываем фон */
 }
 
-/* Кнопка "Войти" */
-.btn-primary {
-    background-color: #007bff;
-    color: white;
+/* Эффект наведения */
+.nav-link:hover {
+    color: white !important; /* Белый текст */
+    transform: translateY(-3px); /* Поднимаем */
+    box-shadow: 0 10px 30px var(--shadow-purple); /* Тень */
 }
 
-.btn-primary:hover {
-    background-color: #0056b3;
+/* Главные заголовки H1 */
+h1 {
+    color: var(--accent-light); /* Светлый акцент */
+    font-weight: 900; /* Максимально жирный */
+    text-shadow: 0 8px 30px var(--shadow-purple); /* Тень текста */
+    margin-bottom: var(--spacing-lg); /* Отступ снизу */
+    letter-spacing: -0.5px; /* Компактный текст */
 }
 
-/* Стили для обычной ссылки */
-a {
-    color: #007bff; /* Синий цвет */
-    text-decoration: underline; /* Подчёркивание */
-    font-size: 1rem; /* Размер шрифта */
-    cursor: pointer; /* Курсор в виде руки */
-    transition: color 0.3s ease; /* Плавное изменение цвета при наведении */
-    margin-top: 15px; /* Отступ от кнопки */
+/* Подзаголовки H2 */
+h2 {
+    color: var(--text-dark); /* Тёмный текст */
+    font-weight: 800; /* Жирный */
+    margin-bottom: var(--spacing-md); /* Отступ */
 }
 
-/* При наведении на ссылку */
-a:hover {
-    color: #0056b3; /* Более тёмный синий при наведении */
-    text-decoration: underline; /* Подчёркивание остаётся */
+/* Контейнер для таблиц */
+.table-container {
+    background: var(--card-bg); /* Стеклянный фон */
+    backdrop-filter: blur(25px); /* Размытие */
+    border-radius: var(--border-radius); /* Скругление */
+    overflow: hidden; /* Скрываем переполнение */
+    box-shadow: 0 30px 70px var(--shadow-purple); /* Тень */
+    border: 1px solid var(--border-glass); /* Граница */
+    margin-bottom: var(--spacing-xl); /* Отступ */
 }
 
-/* Сообщения об ошибке и успешном выходе */
-.search-results {
-    margin: 10px 0;
-    padding: 10px;
-    border-radius: 5px;
-    width: 100%;
+/* Кастомная таблица */
+.table-custom {
+    margin: 0; /* Убираем отступы */
+    color: var(--text-dark); /* Тёмный текст */
+}
+
+/* Заголовки таблицы */
+.table-custom thead th {
+    background: var(--gradient-purple) !important; /* Фиолетовый градиент */
+    color: white !important; /* Белый текст */
+    font-weight: 800 !important; /* Жирный */
+    padding: var(--spacing-lg); /* Отступы */
+    border: none !important; /* Без границ */
+}
+
+/* Строки таблицы */
+.table-custom tbody tr {
+    transition: all 0.3s ease; /* Плавная анимация */
+    border-bottom: 1px solid var(--border-light); /* Светлая граница */
+}
+
+/* Эффект наведения на строку */
+.table-custom tbody tr:hover {
+    background: rgba(106, 27, 154, 0.1); /* Полупрозрачный фиолетовый */
+    transform: scale(1.01); /* Лёгкое увеличение */
+}
+
+/* Ячейки таблицы */
+.table-custom td {
+    padding: var(--spacing-lg); /* Отступы */
+    vertical-align: middle; /* Центрируем по вертикали */
+}
+
+/* Кастомные бейджи */
+.badge-custom {
+    padding: var(--spacing-xs) var(--spacing-md); /* Отступы */
+    border-radius: var(--border-radius-sm); /* Скругление */
+    font-weight: 700; /* Полужирный */
+    font-size: 0.85rem; /* Компактный размер */
+    text-transform: uppercase; /* Заглавные буквы */
+}
+
+/* Фиолетовый бейдж */
+.badge-purple {
+    background: var(--gradient-purple); /* Градиент */
+    color: white; /* Белый текст */
+}
+
+/* Базовые стили уведомлений */
+.notification {
+    border-radius: var(--border-radius-sm); /* Скругление */
+    padding: var(--spacing-md) var(--spacing-lg); /* Отступы */
+    margin-bottom: var(--spacing-lg); /* Отступ снизу */
+    font-weight: 600; /* Полужирный */
+    border-left: 5px solid; /* Цветная полоска слева */
+    animation: slideDown 0.5s ease; /* Анимация появления */
+}
+
+/* Успешное уведомление */
+.notification.success {
+    background: rgba(76, 175, 80, 0.15); /* Полупрозрачный зелёный */
+    color: var(--success-green); /* Зелёный текст */
+    border-left-color: var(--success-green); /* Зелёная полоска */
+}
+
+/* Ошибочное уведомление */
+.notification.error {
+    background: rgba(244, 67, 54, 0.15); /* Полупрозрачный красный */
+    color: var(--danger-red); /* Красный текст */
+    border-left-color: var(--danger-red); /* Красная полоска */
+}
+
+/* Анимация появления уведомления */
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px); /* Сдвиг вверх */
+        opacity: 0; /* Прозрачный */
+    }
+    to {
+        transform: translateY(0); /* Нормальное положение */
+        opacity: 1; /* Полная непрозрачность */
+    }
+}
+
+/* Контейнер для Chart.js */
+#productChart {
+    max-height: 500px; /* Максимальная высота */
+    border-radius: var(--border-radius); /* Скругление */
+    background: var(--card-bg); /* Стеклянный фон */
+    padding: var(--spacing-lg); /* Отступы */
+}
+
+/* Планшеты */
+@media (max-width: 992px) {
+    body {
+        padding: var(--spacing-lg) var(--spacing-sm); /* Уменьшаем отступы */
+    }
+}
+
+/* Смартфоны */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.2rem; /* Уменьшаем заголовок */
+    }
+
+    .btn-custom {
+        width: 100%; /* Полная ширина кнопок */
+        justify-content: center; /* Центрируем содержимое */
+    }
+}
+
+/* Маленькие экраны */
+@media (max-width: 576px) {
+    body {
+        padding: var(--spacing-md); /* Минимальные отступы */
+    }
+}
+
+/* Появление снизу вверх */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Центрирование текста */
+.text-center-custom {
     text-align: center;
 }
 
-/* Ошибка (неверный логин или пароль) */
-.search-results.error {
-    background-color: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
+/* Отступы снизу */
+.mb-custom {
+    margin-bottom: var(--spacing-lg);
 }
 
-/* Успешный выход */
-.search-results.success {
-    background-color: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
+/* Отступы сверху */
+.mt-custom {
+    margin-top: var(--spacing-lg);
 }
 
-/* Все поля имеют одинаковый стиль */
-input[type="email"], input[type="text"], input[type="password"] {
-    width: 100%;
-    padding: 10px;
-    margin: 5px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+/* ===== ПЕРЕКРЫТИЕ BOOTSTRAP ===== */
+/* Таблицы */
+.table {
+    --bs-table-bg: transparent;
+}
+
+/* Кнопки Bootstrap */
+.btn {
+    font-weight: 600;
+}
+
+/* КОЛИЧЕСТВО ЭКСПОНАТОВ И БЕЙДЖЕЙ */
+#productCountValue {
+    color: white !important;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-light)) !important;
+    font-weight: 800 !important;
+    font-size: 1.3rem !important;
+    box-shadow: 0 5px 15px var(--shadow-purple) !important;
+}
+
+/* Все бейджи в таблице */
+.table .badge {
+    color: white !important;
+    background: var(--gradient-purple) !important;
+    font-weight: 700 !important;
+    padding: 6px 12px !important;
+}
+
+/* Bootstrap бейджи */
+.badge.bg-purple,
+.badge.bg-light {
+    color: white !important;
+    background: var(--gradient-purple) !important;
+}
+
+/* Текст количества */
+.stats-section {
+    color: var(--text-dark) !important;
 }

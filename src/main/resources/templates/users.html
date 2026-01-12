@@ -4,74 +4,389 @@
     <!-- Устанавливаем кодировку страницы -->
     <meta charset="UTF-8">
 
-    <!-- Заголовок страницы -->
-    <title>Управление пользователями</title>
+    <!-- Адаптивность -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Подключаем Bootstrap для стилей -->
+    <!-- Заголовок страницы -->
+    <title>Управление пользователями | Музей ИСС</title>
+
+    <!-- Bootstrap 5.1.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/style.css">
+
     <style>
+        /* Фиолетовая палитра музея ИСС */
+        :root {
+            --primary-bg: #2c1810;
+            --secondary-bg: #3a1f2e;
+            --accent-purple: #6a1b9a;
+            --accent-light: #ab47bc;
+            --warning-orange: #ff9800;
+            --danger-red: #f44336;
+            --success-green: #4caf50;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #2d1b69;
+            --text-light: #e1bee7;
+            --shadow-purple: rgba(106, 27, 154, 0.4);
+            --shadow-warning: rgba(255, 152, 0, 0.4);
+            --shadow-danger: rgba(244, 67, 54, 0.4);
+            --border-light: rgba(255, 255, 255, 0.2);
+            --gradient-purple: linear-gradient(135deg, #6a1b9a, #ab47bc);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            display: flex;
-            flex-direction: column;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Кнопка назад */
+        .btn-back {
+            display: inline-flex;
             align-items: center;
-            justify-content: start;
-            padding-top: 20px;
+            gap: 12px;
+            background: var(--gradient-purple);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 28px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px var(--shadow-purple);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
         }
-        h1 {
-            margin: 20px 0;
-            text-align: center;
+
+        .btn-back:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px var(--shadow-purple);
+            color: white;
         }
-        .table-responsive {
+
+        .btn-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
             width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-back:hover::before {
+            left: 100%;
+        }
+
+        /* Заголовок */
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header-icon {
+            font-size: 5rem;
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 12px 35px var(--shadow-purple));
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        h1 {
+            color: var(--accent-light);
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 10px 40px var(--shadow-purple);
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* Таблица */
+        .users-table-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px var(--shadow-purple);
+            border: 1px solid var(--border-light);
+            margin-bottom: 40px;
+        }
+
+        .table-custom {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .table-custom thead {
+            background: var(--gradient-purple);
+        }
+
+        .table-custom thead th {
+            color: white;
+            font-weight: 800;
+            padding: 25px 20px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .table-custom tbody tr {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .table-custom tbody tr:hover {
+            background: rgba(106, 27, 154, 0.12);
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(106, 27, 154, 0.2);
+        }
+
+        .table-custom td {
+            padding: 25px 20px;
+            vertical-align: middle;
+        }
+
+        /* Бейджи ролей */
+        .role-badge {
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .role-admin {
+            background: linear-gradient(45deg, var(--warning-orange), #ffb74d);
+            color: white;
+        }
+
+        .role-user {
+            background: linear-gradient(45deg, var(--success-green), #66bb6a);
+            color: white;
+        }
+
+        .role-none {
+            background: rgba(158, 158, 158, 0.2);
+            color: #9e9e9e;
+        }
+
+        /* Кнопки действий */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            min-width: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-assign {
+            background: linear-gradient(45deg, var(--warning-orange), #ffb74d);
+            color: white;
+            box-shadow: 0 6px 20px var(--shadow-warning);
+        }
+
+        .btn-assign:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px var(--shadow-warning);
+            color: white;
+        }
+
+        .btn-delete {
+            background: linear-gradient(45deg, var(--danger-red), #ef5350);
+            color: white;
+            box-shadow: 0 6px 20px var(--shadow-danger);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px var(--shadow-danger);
+            color: white;
+        }
+
+        /* Пустая таблица */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            color: var(--text-light);
+        }
+
+        .empty-icon {
+            font-size: 6rem;
+            color: rgba(225, 190, 231, 0.3);
+            margin-bottom: 30px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            .table-custom td, .table-custom th {
+                padding: 15px 12px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Мобильная таблица */
+        @media (max-width: 576px) {
+            .users-table-container {
+                border-radius: 20px;
+                margin: 0 -15px;
+            }
+
+            .table-custom {
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
 <body>
-<!-- Кнопка "Вернуться на главную" с иконкой -->
-<a th:href="@{/}" class="btn btn-primary mb-3">
-    <i class="fas fa-home"></i> На главную
-</a>
+<div class="main-container">
+    <!-- Кнопка назад -->
+    <a th:href="@{/}" class="btn-back">
+        <i class="fas fa-arrow-left"></i>
+        На главную
+    </a>
 
-<!-- Заголовок страницы -->
-<h1>Управление пользователями</h1>
+    <!-- Заголовок -->
+    <div class="page-header">
+        <div class="header-icon">
+            <i class="fas fa-users-cog"></i>
+        </div>
+        <h1>Управление пользователями</h1>
+        <p class="subtitle">Администрирование аккаунтов и ролей</p>
+    </div>
 
-<!-- Таблица с пользователями -->
-<div class="table-responsive">
-    <table class="table table-striped table-bordered">
-        <thead class="table-dark">
-        <tr>
-            <th>ID</th>
-            <th>Имя пользователя</th>
-            <th>Роль</th>
-            <th>Действия</th>
-        </tr>
-        </thead>
-        <tbody>
-        <!-- Итерация по списку пользователей и отображение данных -->
-        <tr th:each="user : ${users}">
-            <td th:text="${user.id}"></td> <!-- Отображение ID пользователя -->
-            <td th:text="${user.username}"></td> <!-- Отображение логина пользователя -->
-            <td th:text="${user.roles.isEmpty() ? 'No roles' : user.roles[0].name}"></td> <!-- Отображение роли пользователя -->
-            <td>
-                <!-- Кнопка для выдачи прав пользователю -->
-                <form th:action="@{'/assignRole/' + ${user.id}}" method="post">
-                    <button type="submit" class="btn btn-warning">Дать права</button>
-                </form>
-                <!-- Кнопка для удаления пользователя -->
-                <form th:action="@{/users/delete/{id}(id=${user.id})}" method="post" class="d-inline">
-                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
-                </form>
-            </td>
-        </tr>
+    <!-- Таблица -->
+    <div class="users-table-container">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover mb-0">
+                <thead>
+                <tr>
+                    <th><i class="fas fa-hashtag me-2"></i>ID</th>
+                    <th><i class="fas fa-user me-2"></i>Имя пользователя</th>
+                    <th><i class="fas fa-user-tag me-2"></i>Роль</th>
+                    <th><i class="fas fa-cogs me-2"></i>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Пользователи -->
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.id}"></td>
+                    <td>
+                        <strong th:text="${user.username}"></strong>
+                    </td>
+                    <td>
+                                <span th:if="${user.roles.isEmpty()}"
+                                      class="role-badge role-none">
+                                    <i class="fas fa-minus me-1"></i>Без роли
+                                </span>
+                        <span th:unless="${user.roles.isEmpty()}"
+                              th:classappend="'role-badge role-' + (${user.roles[0].name == 'ROLE_ADMIN' ? 'admin' : 'user'})"
+                              th:text="${user.roles[0].name}">
+                                </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <!-- Выдача прав -->
+                            <form th:action="@{'/assignRole/' + ${user.id}}" method="post" class="d-inline">
+                                <button type="submit" class="btn-action btn-assign">
+                                    <i class="fas fa-star"></i>
+                                    Дать права
+                                </button>
+                            </form>
+                            <!-- Удаление -->
+                            <form th:action="@{/users/delete/{id}(id=${user.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn-action btn-delete"
+                                        onclick="return confirm('Удалить пользователя?')">
+                                    <i class="fas fa-trash"></i>
+                                    Удалить
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
 
-        <!-- Если список пользователей пуст -->
-        <tr th:if="${users.size()} == 0">
-            <td colspan="5" class="text-center">Пользователи не найдены</td>
+                <!-- Пустое состояние -->
+                <tr th:if="${users.size()} == 0">
+                    <td colspan="4" class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-users-slash"></i>
+                        </div>
+                        <h4>Пользователи не найдены</h4>
+                        <p class="mb-0">В системе пока нет зарегистрированных пользователей</p>
+        </div>
+        </td>
         </tr>
-        </tbody>
-    </table>
+        </table>
+    </div>
+</div>
 </div>
 </body>
 </html>
